@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta y Demanda Académica - Portal de Transparencia UCM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8e8e8 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(135deg, #b71234 0%, #8b0d27 100%);
+            color: white;
+            padding: 24px 30px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-icon {
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .header h1 { font-size: 22px; font-weight: 400; line-height: 1.3; }
+        .header p  { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+        /* ── INTRO ── */
+        .intro {
+            padding: 20px 30px;
+            background: #fafafa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .intro p { font-size: 14px; color: #2f2f2f; line-height: 1.7; }
+        .intro .note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #555;
+            padding: 10px 14px;
+            background: #eaf3fb;
+            border-left: 3px solid #1a6faa;
+            border-radius: 0 4px 4px 0;
+        }
+        .intro .note strong { color: #1a6faa; }
+
+        /* ── TABS ── */
+        .tabs-bar {
+            padding: 20px 30px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .tabs { display: flex; gap: 0; }
+        .tab-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #dee2e6;
+            border-bottom: none;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s;
+            text-align: center;
+            font-family: inherit;
+        }
+        .tab-btn:not(:last-child) { margin-right: 4px; }
+        .tab-btn:hover { border-color: #b71234; color: #b71234; background: #fff5f7; }
+        .tab-btn.active { background: #b71234; color: white; border-color: #b71234; }
+
+        /* ── MAIN CONTENT ── */
+        .content { padding: 30px; }
+
+        /* ── SECTION PANEL ── */
+        .section-panel {
+            background: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #b71234;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section-panel h2 {
+            font-size: 17px;
+            font-weight: bold;
+            color: #b71234;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b71234;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-panel h2 .update-badge {
+            font-size: 11px;
+            font-weight: 600;
+            background: #eaf3fb;
+            color: #1a6faa;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        /* ── ACCORDION ── */
+        .accordion-btn {
+            width: 100%; background: none; border: none;
+            cursor: pointer; text-align: left; padding: 0; font-family: inherit;
+        }
+        .accordion-btn h2 { cursor: pointer; user-select: none; }
+        .accordion-btn h2::after {
+            content: '▲'; font-size: 12px; margin-left: 8px;
+            transition: transform 0.2s; display: inline-block;
+        }
+        .accordion-btn.collapsed h2::after { transform: rotate(180deg); }
+        .accordion-body { overflow: hidden; transition: max-height 0.3s ease; }
+        .accordion-body.collapsed { max-height: 0 !important; }
+
+        /* ── BUTTONS ── */
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+        .btn-xlsx {
+            display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none;
+            background: #28a745; color: white;
+            padding: 10px 18px; border-radius: 6px;
+            font-weight: 700; font-size: 13px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-xlsx:hover { background: #1e7e34; box-shadow: 0 4px 12px rgba(40,167,69,0.3); transform: translateY(-1px); }
+
+        .btn-pdf {
+            display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none;
+            background: white; color: #c0392b;
+            border: 2px solid #c0392b;
+            padding: 9px 18px; border-radius: 6px;
+            font-weight: 700; font-size: 13px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-pdf:hover { background: #fff0ee; box-shadow: 0 4px 12px rgba(192,57,43,0.15); transform: translateY(-1px); }
+
+        /* ── PREVIOUS LIST ── */
+        .prev-list {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .prev-list-label {
+            padding: 7px 14px;
+            background: #f0f0f0;
+            font-size: 12px;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .prev-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        .prev-item:last-child { border-bottom: none; }
+        .prev-item .year { color: #333; font-weight: 600; min-width: 70px; }
+        .prev-item a.xl { color: #28a745; text-decoration: none; font-weight: 600; }
+        .prev-item a.xl:hover { text-decoration: underline; }
+        .sep { color: #ccc; }
+
+        /* ── FOOTER ── */
+        .footer {
+            padding: 18px 30px;
+            background: #f8f9fa; color: #2f2f2f;
+            text-align: center; font-size: 13px;
+            border-top: 2px solid #e9ecef;
+        }
+        .footer a { color: #b71234; text-decoration: none; font-weight: 600; }
+        .footer .source { margin-top: 6px; font-size: 12px; color: #777; }
+        .footer .source a { color: #b71234; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header { padding: 16px 20px; }
+            .header h1 { font-size: 18px; }
+            .tabs-bar { padding: 16px 20px 0; }
+            .content { padding: 16px; }
+            .section-panel { padding: 16px; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { flex: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-icon">📊</div>
+        <div>
+            <h1>Oferta y demanda académica</h1>
+            <p>Demanda, admisión por opción, tasas de cobertura y evolución · Grado, Máster y Doctorado</p>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="intro">
+        <p>En esta sección se recogen los datos de oferta y demanda académica de la Universidad Complutense de Madrid, organizados por tipo de enseñanza. Se incluyen indicadores sobre demanda total, admisión por opción, tasa de cobertura de plazas ofertadas, tasa de demanda en primera opción y la evolución histórica de la oferta y demanda.</p>
+        <p class="note">Los archivos están disponibles en formato <strong>Excel (.xlsx)</strong>. Los datos se actualizan anualmente.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="grado"     role="tab" aria-selected="true">📘 Grado</button>
+            <button class="tab-btn"        data-tab="master"    role="tab" aria-selected="false">📗 Máster</button>
+            <button class="tab-btn"        data-tab="doctorado" role="tab" aria-selected="false">📙 Doctorado</button>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- ══════════════════ GRADO ══════════════════ -->
+        <div id="tab-grado" class="tab-panel">
+
+            <!-- 1. Demanda total -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Demanda total <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/demanda-total-grado2025-2026">📥 2025-2026 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-grado-2024-25">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-grado-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-totalgrado-2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Tasa de cobertura -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Tasa de cobertura de plazas ofertadas <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-pzasofertadas-grado2024-25">📥 2024-2025 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-grado-2023-2024">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-grado-2022-23">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2021-2022</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-grado-2021-22">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Admisión por opción -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Admisión por opción <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-grado2025-2026">📥 2025-2026 · xlsx</a>
+                        <a class="btn-pdf"  href="https://www.ucm.es/portaldetransparencia/grafico-admitidos-opcion-grado">📄 Gráfico · enlace</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-grado-2024-2025">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-grado-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-grado-2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Tasa de demanda en 1ª opción -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Tasa de demanda en 1ª opción <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-primera-opcion-grado2024-2025">📥 2024-2025 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-opcion-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-opcion-grado-2022-23">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2021-2022</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-1opcion-grado-2021-22">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Evolución -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Evolución de la oferta y demanda <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/evolucion-oferta-demanda-grado">📥 Evolución oferta y demanda · xlsx</a>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /tab-grado -->
+
+
+        <!-- ══════════════════ MÁSTER ══════════════════ -->
+        <div id="tab-master" class="tab-panel" style="display:none;">
+
+            <!-- 1. Demanda total -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Demanda total <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/demanda-total-master-2025-2026">📥 2025-2026 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-master-2024-25">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-master-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-total-master-2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Tasa de cobertura -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Tasa de cobertura de plazas ofertadas <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-pzasmaster-2024-25">📥 2024-2025 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-pzas-ofertadas-master-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-pzas-ofertadas-master-2022-23">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2021-2022</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-cobertura-plazas-ofertadas-master-2021-2022">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Admisión por opción -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Admisión por opción <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-master-2025-26">📥 2025-2026 · xlsx</a>
+                        <a class="btn-pdf"  href="https://www.ucm.es/portaldetransparencia/grafico-admitidos-opcion-master">📄 Gráfico · enlace</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-master-2024-25">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-master-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-master2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Tasa de demanda en 1ª opción -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Tasa de demanda en 1ª opción <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-primera-opcion-master2024-25">📥 2024-2025 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-1-opcion-master-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-1-opcion-master-2022-23">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2021-2022</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/tasa-demanda-1opcion-master-2021-22">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Evolución -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Evolución de la oferta y demanda <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/evolucion-oferta-demanda-master-2">📥 Evolución oferta y demanda · xlsx</a>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /tab-master -->
+
+
+        <!-- ══════════════════ DOCTORADO ══════════════════ -->
+        <div id="tab-doctorado" class="tab-panel" style="display:none;">
+
+            <!-- 1. Demanda total -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Demanda total <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/demanda-total-doctorado-2025-2026">📥 2025-2026 · xlsx</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-doctorado-2024-25">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-doctorado-2023-2024">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/demanda-total-doctorado-2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Admisión por opción -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Admisión por opción <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-doctorado-2025-26">📥 2025-2026 · xlsx</a>
+                        <a class="btn-pdf"  href="https://www.ucm.es/portaldetransparencia/grafico-admitidos-opcion-doctorado">📄 Gráfico · enlace</a>
+                    </div>
+                    <div class="prev-list">
+                        <div class="prev-list-label">Cursos anteriores</div>
+                        <div class="prev-item">
+                            <span class="year">2024-2025</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-por-opcion-doctorado-2024-25">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2023-2024</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-doctorado-2023-24">xlsx</a>
+                        </div>
+                        <div class="prev-item">
+                            <span class="year">2022-2023</span>
+                            <a class="xl" href="https://www.ucm.es/portaldetransparencia/file/admision-opcion-doctorado-2022-23">xlsx</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Evolución -->
+            <div class="section-panel">
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    <h2>Evolución de la oferta y demanda <span class="update-badge">Actualización: abril 2026</span></h2>
+                </button>
+                <div class="accordion-body">
+                    <div class="btn-row">
+                        <a class="btn-xlsx" href="https://www.ucm.es/portaldetransparencia/file/evolucion-oferta-demanda-doctorado">📥 Evolución oferta y demanda · xlsx</a>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /tab-doctorado -->
+
+    </div><!-- /content -->
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Universidad Complutense de Madrid | Portal de Transparencia
+        <div class="source">
+            Datos facilitados por el
+            <a href="https://ucm.es/cii" target="_blank" rel="noopener">Centro de Inteligencia Institucional ↗</a>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<script>
+    /* ── TABS ── */
+    const tabBtns   = document.querySelectorAll('.tab-btn');
+    const tabPanels = {
+        grado:     document.getElementById('tab-grado'),
+        master:    document.getElementById('tab-master'),
+        doctorado: document.getElementById('tab-doctorado')
+    };
+
+    function initAccordions(panel) {
+        panel.querySelectorAll('.accordion-body').forEach(body => {
+            body.style.maxHeight = body.scrollHeight + 'px';
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected','true');
+            Object.values(tabPanels).forEach(p => p.style.display = 'none');
+            const activePanel = tabPanels[btn.dataset.tab];
+            activePanel.style.display = 'block';
+            initAccordions(activePanel);
+        });
+    });
+
+    /* ── ACCORDION ── */
+    function toggleAccordion(btn) {
+        const body = btn.nextElementSibling;
+        const isCollapsed = body.classList.contains('collapsed');
+        if (isCollapsed) {
+            body.classList.remove('collapsed');
+            body.style.maxHeight = body.scrollHeight + 'px';
+            btn.classList.remove('collapsed');
+        } else {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            requestAnimationFrame(() => {
+                body.classList.add('collapsed');
+                btn.classList.add('collapsed');
+            });
+        }
+    }
+
+    /* Init visible tab (Grado) on load */
+    initAccordions(tabPanels['grado']);
+</script>
+
+</body>
+</html>
